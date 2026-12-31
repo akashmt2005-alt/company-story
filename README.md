@@ -27,9 +27,9 @@ The browser suite starts its own server on port 4173. Stop any manual preview on
 
 ## Deploy
 
-The published project is named **company-story**. To keep that address on subsequent pushes, connect your repository under the existing Vercel project's Git settings. The Vite preset runs `npm run build` and serves `dist`. No environment variables, backend or database are required. Only add public, fictional data under `public/`.
+The **company-story** project on Vercel is linked to [akashmt2005-alt/company-story](https://github.com/akashmt2005-alt/company-story). Push changes to `main` to deploy to [company-story-zeta.vercel.app](https://company-story-zeta.vercel.app/). The Vite preset runs `npm run build` and serves `dist`. No environment variables, backend or database are required. Only add public, fictional data under `public/`.
 
-For a separate deployment after publishing the project to the indicated GitHub repository, use this button. Change the repository URL if you use a different owner or repository name.
+Use the button below to deploy a separate copy in your own Vercel account.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fakashmt2005-alt%2Fcompany-story)
 
