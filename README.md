@@ -79,7 +79,7 @@ Mobile (375px):
 
 ## Run and verify locally
 
-Requires Node.js 24.x (minimum 22.12) and npm. From the root:
+Requires Node.js 24.x and npm. From the root:
 
 ```sh
 npm ci
