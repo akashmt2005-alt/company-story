@@ -1,0 +1,4 @@
+{
+  "600_filing_load_to_heading_ms": 783,
+  "note": "Single local Chromium measurement, includes Playwright click and heading wait; not a device benchmark."
+}

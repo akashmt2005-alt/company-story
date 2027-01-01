@@ -1,5 +1,11 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({ plugins: [react(), tailwindcss()], build: { target: 'es2022' } })
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  build: { rollupOptions: { output: { manualChunks(id) {
+    if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react-vendor";
+    if (/node_modules\/(recharts|victory-vendor|d3-[^/]+|reselect|immer|redux|@reduxjs)\//.test(id)) return "chart-vendor";
+  } } } },
+});

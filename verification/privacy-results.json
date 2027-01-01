@@ -1,0 +1,10 @@
+[
+  "Non-empty uploaded financial records parsed in browser",
+  "Downloaded source is byte-for-byte the original uploaded JSON",
+  "Non-empty pasted financial values update the report",
+  "User-controlled markup is rendered as text, not executed",
+  "No network request after private financial replacements or local download",
+  "No local or session storage persistence",
+  "No uncaught browser error during privacy flows",
+  "Reload restores bundled sample rather than private data"
+]

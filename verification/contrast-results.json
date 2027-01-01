@@ -1,0 +1,377 @@
+[
+  {
+    "width": 320,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 320,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 320,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 320,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 320,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 320,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 320,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 320,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 320,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 320,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 320,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 320,
+    "selector": ".table-status",
+    "ratio": 7.26
+  },
+  {
+    "width": 320,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 375,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 375,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 375,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 375,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 375,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 375,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 375,
+    "selector": ".table-status",
+    "ratio": 7.26
+  },
+  {
+    "width": 375,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 425,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 425,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 425,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 425,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 425,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 425,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 425,
+    "selector": ".table-status",
+    "ratio": 7.26
+  },
+  {
+    "width": 425,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  },
+  {
+    "width": 768,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 768,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 768,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 768,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 768,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 768,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 768,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 768,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 768,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 768,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 768,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 768,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  },
+  {
+    "width": 1024,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 1024,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 1024,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 1024,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 1024,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 1024,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 1024,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 1024,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 1024,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 1024,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 1024,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 1024,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  },
+  {
+    "width": 1440,
+    "selector": ".metric-label",
+    "ratio": 7.26
+  },
+  {
+    "width": 1440,
+    "selector": ".metric-period",
+    "ratio": 7.26
+  },
+  {
+    "width": 1440,
+    "selector": ".story-panel p",
+    "ratio": 9.43
+  },
+  {
+    "width": 1440,
+    "selector": ".attention-panel li",
+    "ratio": 8.01
+  },
+  {
+    "width": 1440,
+    "selector": ".control-label",
+    "ratio": 6.75
+  },
+  {
+    "width": 1440,
+    "selector": ".growth-warning",
+    "ratio": 6.57
+  },
+  {
+    "width": 1440,
+    "selector": ".section-heading p",
+    "ratio": 7.26
+  },
+  {
+    "width": 1440,
+    "selector": ".filter-button.active",
+    "ratio": 6.85
+  },
+  {
+    "width": 1440,
+    "selector": ".issue-preview",
+    "ratio": 8.65
+  },
+  {
+    "width": 1440,
+    "selector": ".event-meta",
+    "ratio": 7.26
+  },
+  {
+    "width": 1440,
+    "selector": ".ref-button",
+    "ratio": 7.48
+  },
+  {
+    "width": 1440,
+    "selector": ".filing-primary small",
+    "ratio": 7.26
+  }
+]
