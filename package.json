@@ -1,35 +1,34 @@
 {
   "name": "company-story",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run tests/engine.test.ts",
-    "test:e2e": "playwright test"
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "engines": {
+    "node": ">=22.12"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "6.0.2",
-    "lucide-react": "1.98.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-is": "19.3.1",
-    "recharts": "3.11.3",
-    "zod": "4.6.7"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.5.0",
+    "lucide-react": "^0.562.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1",
-    "@tailwindcss/vite": "4.3.5",
-    "@types/node": "24.19.5",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "5.2.0",
-    "prettier": "3.10.3",
-    "tailwindcss": "4.3.5",
-    "typescript": "5.9.3",
-    "vite": "7.3.8",
-    "vitest": "4.1.12"
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
   }
 }

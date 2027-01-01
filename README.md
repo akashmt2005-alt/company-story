@@ -1,88 +1,121 @@
 # Company Story
 
-[Open the live app](https://company-story-zeta.vercel.app/)
+**[Open the live demo](https://company-story-zeta.vercel.app/)** · [Source repository](https://github.com/akashmt2005-alt/company-story)
 
-A browser-only report for reading a company's history from filing records. Tarangini Packaging Private Limited and all the sample figures are fictional. This is an independent demo with no MCA connection.
+A FileSure-inspired, browser-only financial research demo. Corporate filings are difficult to read in isolation; Company Story combines them into a concise executive narrative, year-by-year financial history and inspectable audit trail. Tarangini Packaging Private Limited and the bundled figures are fictional, not verified MCA records. The application aims to tell the company's journey within one minute without hiding ambiguity.
 
-## Run locally
+## What it does
 
-Use Node 24 and npm. From the project root, run the following commands.
+- Generates a business story from incorporation, financing, leadership, losses, recovery and latest reported results.
+- Charts revenue and profit/loss by financial year, with an accessible exact-value table, source inspection, missing-year gaps, and revision/anomaly markers.
+- Switches between lakhs and crores independently of an explicitly hypothetical currency-unit interpretation. Growth involving a flagged filing is qualified; the calculation and alternatives remain inspectable.
+- Presents a chronological, filterable timeline, prioritized expandable audit findings and searchable original filings.
+- Accepts local JSON uploads and pasted text, allows restoring the fixture, and includes empty, malformed, incorrect-schema and 600-filing presets.
+- Uses responsive layouts, keyboard navigation and touch-friendly chart inspection. No backend, database, environment variables, analytics or external font downloads are required.
+
+## Architecture and stack
+
+```mermaid
+flowchart TD
+    A["Bundled fixture / upload / paste"] --> B["buildStory: parse and validate raw JSON"]
+    B --> C["Normalize dates, FYs and integer paise"]
+    C --> D["Reconcile IDs, revisions and annual periods"]
+    D --> E["Detect anomalies and assemble audit findings"]
+    E --> F["deriveView: selected interpretation and metrics"]
+    F --> G["React overview, charts, table and journey"]
+    F --> H["Audit and source explorer"]
+    B --> I["Immutable original text and filing records"]
+    I --> H
+    I --> J["Download exact source JSON"]
+    K["Display unit and hypothetical scenario controls"] --> F
+```
+
+| Technology | Why |
+| --- | --- |
+| React + TypeScript | Typed view models and shared state; responsive reusable components |
+| Vite | Small static application and fast local builds |
+| Tailwind CSS + component CSS | Consistent, compact responsive presentation |
+| Recharts + Lucide | Interactive financial graphics and meaningful interface icons |
+| Vitest and Python Playwright | Deterministic financial regression tests and real-browser flows |
+| GitHub + Vercel | Reviewable version history; static previews and production deployment |
+
+The domain engine under `src/lib/` operates on JSON without React. `buildStory` returns an immutable report; `deriveView` is the shared source of financial calculations. Presentation helpers format or select values without recomputing financial arithmetic in the components. Original JSON is preserved in `src/data/filings.json` (bundled) and the historical public path `public/data/filings.json`; both are byte-identical. Client-side processing keeps replacement data in memory; refreshing restores the bundled sample.
+
+## Data quality and interpretation
+
+| Finding | Handling |
+| --- | --- |
+| S1081 equivalent duplicate (including equivalent normalized dates) | Count once, preserve both source rows. Conflicting same-ID records are quarantined instead of guessed. |
+| S1166 / S1171 explicit revision | Prefer the later, explicitly revised same-scope statement; retain superseded evidence. Ambiguous revisions remain unresolved. |
+| FY 2020–21 missing accounts | Unavailable values, chart gap, no interpolation, no invented zero, no comparison over a missing base. |
+| Mixed units / S1239 unusual FY 2023–24 revenue | As-filed ₹8.91 L revenue is default. An optional hypothesis changes revenue to ₹891 L (and profit ₹0.77 L to ₹77 L); never changes the original record. Outlier screening compares positive, comparable adjacent years: a factor of 10 triggers review, and candidate alternative units must put both amounts within a factor of 3 of both neighbours. |
+| S1190 and S1102 chronology | Same amount and lender are insufficient to prove loan identity. Both events stay independent; repayment and outstanding debt are unconfirmed. |
+| Unsorted dates, inconsistent date strings, invalid fields | Validate and normalize where unambiguous; sort presentation, keep original order and values in evidence; expose invalid and unsupported rows. |
+
+### Calculation methodology
+
+Amounts are stored as safe integer INR paise: 1 rupee = 100 paise; 1 lakh = 10,000,000 paise; 1 crore = 1,000,000,000 paise. Display rounding is never the input to calculations.
+
+- Revenue YoY = (current revenue / previous revenue − 1) × 100, only for consecutive, comparable periods with positive prior revenue.
+- Profit margin = profit / revenue × 100 for positive revenue. Losses retain their sign. Missing inputs remain unavailable.
+- Profit-growth comparisons require a positive previous base; profit-to-loss comparisons are qualified and absolute change remains available. CAGR requires positive comparable endpoints and uses the elapsed year count, with a caution for gaps.
+- For the sample, the latest FY 2024–25 revenue is ₹1,124.60 L, profit ₹102.30 L and margin 9.10%. As-filed YoY is +12,521.77%; under the unverified assumption it is +26.22%. The overview warns of the flagged filing rather than promoting either percentage.
+
+### Assumptions, limits and edge cases
+
+Financial years run April–March; accounts use the reported period and undated corporate events use the filing-date financial year when possible. Filing date is not necessarily event date. First-year coverage can be partial. Share proceeds are separate from initial capital; director history does not establish current leadership. No compliance, valuation, current ownership, debt balance or independent verification is inferred.
+
+The input contract is an object with a non-empty `company` name and `filings` array. See [the fixture](src/data/filings.json) for field names. Invalid JSON, duplicate object keys, precision loss, unsupported numeric magnitudes, incorrect schema and oversized input are rejected; the previous valid report remains available. Empty arrays are valid and render a safe empty report. Limits: 5 MiB, 20,000 filings, depth 80; dense year ranges up to 120-year span, otherwise observed years with explicit gaps. A unit hypothesis is only a screening aid, not a correction or independent evidence. One scenario at a time is presented in the UI.
+
+## Screenshots
+
+Desktop (1440px):
+
+![Desktop company overview](verification/desktop.png)
+
+Mobile (375px):
+
+<img src="verification/mobile-overview.png" alt="Mobile company overview" width="375" />
+
+## Run and verify locally
+
+Requires Node.js 24.x (minimum 22.12) and npm. From the root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. For a production build and browser checks, run the following.
+Open the URL Vite prints. Run the strict TypeScript check, tests and production build:
 
 ```sh
+npm run typecheck
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
 npm run preview
 ```
 
-The browser suite starts its own server on port 4173. Stop any manual preview on that port first. To use an existing Chromium binary, set BROWSER_PATH.
+**Verified release checks:** clean `npm ci`, strict TypeScript, 51/51 Vitest tests (46 engine + 5 presentation/fixture integration) and Vite production build passed on Node 24.24.0. The Phase 5 build passed 107 Chromium browser checks and 8 additional privacy/source-integrity checks across six responsive widths; the browser scripts and machine-readable results are in [verification/](verification/). They cover upload/paste, invalid-data recovery, scenario consistency, source export, grouped audit, responsive layout, keyboard focus and touch inspection. These are targeted smoke checks, not a full accessibility or security audit.
+
+Optional browser tests (Python and Chromium are development-only tools):
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+CHROMIUM_PATH=/path/to/chromium python verification/browser_check.py
+CHROMIUM_PATH=/path/to/chromium python verification/privacy_check.py
+python verification/engineering_review.py
+BASE_URL=https://company-story-zeta.vercel.app/ CHROMIUM_PATH=/path/to/chromium python verification/release_check.py
+```
+
+The default browser script loads local compiled assets. To verify an actual hosted deployment instead, set `BASE_URL=https://company-story-zeta.vercel.app/` (with the trailing slash); set `SCREENSHOT_DIR` to keep fresh results separate. The original data SHA-256 is `ba2e47f2f4185975d3f34483f1397baf8e0a6db06c57d84d1baddd862dadff1c`.
 
 ## Deploy
 
-The **company-story** project on Vercel is linked to [akashmt2005-alt/company-story](https://github.com/akashmt2005-alt/company-story). Push changes to `main` to deploy to [company-story-zeta.vercel.app](https://company-story-zeta.vercel.app/). The Vite preset runs `npm run build` and serves `dist`. No environment variables, backend or database are required. Only add public, fictional data under `public/`.
+Use the existing **company-story** Vercel project linked to this repository. Vite framework; Node.js 24.x; install `npm ci`; build `npm run build`; output `dist`. Feature branches receive preview deployments; review and merge into `main` to deploy production at the existing URL. The repository's `vercel.json` retains static security headers. No secrets or production data are needed. Do not commit `node_modules`, `dist` or credentials.
 
-Use the button below to deploy a separate copy in your own Vercel account.
+## AI-assisted development
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fakashmt2005-alt%2Fcompany-story)
+ChatGPT was used throughout investigation, architectural planning, implementation, UI refinement, testing and release preparation. The applicant reviewed the phase results, challenged financial interpretations, approved the handling decisions and reviewed the UI. Tests and source evidence substantiate the implementation, rather than the model's claims alone.
 
-## Explore the report
-
-1. Review the latest accounts and open any of the three highlighted discrepancies.
-2. Switch between rupees in lakhs and crores. Use the table for growth rates.
-3. Apply the optional unit correction. FY 2023–24 revenue changes from ₹8.91 lakh to ₹891 lakh. The original filing stays accessible.
-4. Select a chart year, timeline event or audit entry for source evidence. Search the audit log for S1081 or S1171.
-5. Use **Load data** to paste, upload or try the 600-filing preset. Restore the sample to reset.
-
-## Input contract
-
-The sample at [public/data/filings.json](public/data/filings.json) shows the accepted structure. A minimal example follows.
-
-```json
-{
-  "company": "Example Private Limited",
-  "filings": [
-    {
-      "id": "A1",
-      "form": "Accounts",
-      "filed": "2025-10-30",
-      "financial_year": "2024-25",
-      "unit": "lakhs",
-      "revenue": 100,
-      "profit": -5
-    }
-  ]
-}
-```
-
-Supply ISO filing dates and numeric amounts. Accounts and annual returns require consecutive FY labels such as 2024-25. Other events may omit the FY. Optional notes are strings.
-
-| Form | Additional fields |
-| --- | --- |
-| Accounts | unit (rupees, lakhs or crores), revenue, profit |
-| Annual return | shareholders |
-| Incorporation | directors (array of names), capital_inr |
-| Share allotment | shares, raised_inr |
-| Director joined / Director left | name |
-| Loan registered / Loan repaid | lender, amount_inr |
-
-Files are processed locally in memory. Refreshing the page clears custom data. There is no app telemetry, external font request, upload API or browser storage. Use up to 5 MB, 20,000 records and a 501-year reporting span. These are protective limits. The built-in stress test covers 600 records over 60 years. Invalid documents leave the previous report intact. Individual invalid or unsupported rows remain accessible for review.
-
-## Interpretation and scope
-
-- Zod validates input in `src/domain/schema.ts`. The domain engine builds one report and projects the selected scenario. React views share this projection. Recharts supplies the coordinated graphs and Tailwind CSS handles layout alongside responsive component styles.
-- Dates are calendar dates. An unambiguous day-first slash date is accepted. Annual statements follow the reported FY. Undated FY fields on corporate events use the April–March period containing the filing date. Filing dates may differ from event dates.
-- Monetary fields are converted to integer paise. Avoid JSON numbers beyond JavaScript's exact significant-digit range. Amounts smaller than one paisa and unsafe paise totals are withheld. Display rounding never drives growth.
-- S1081 occurs twice. After normalizing dates, both source objects match. One enters the series. Differing records with the same ID are quarantined. Explicit later revisions supersede earlier accounts, so S1171 replaces S1166. Unresolved competing accounts leave a gap.
-- FY 2020–21 has director records and no accounts. The reporting range follows supplied annual records. Missing accounts remain blank. Comparisons need consecutive periods and a positive base. Profit-to-loss transitions show amounts instead of a growth percentage.
-- The optional detector looks for a positive lakh revenue with both neighbouring revenues 40–250 times larger, at least one declared in crores. Only a user action reinterprets both fields as crores. This is a narrow heuristic and can miss errors or flag real swings. It never verifies a unit. The unadjusted view is the default.
-- S1190 predates S1102 by 204 days. Amount and lender matches cannot establish the identity or status of the loan. The app preserves both filings and calculates no outstanding balance.
-- Share allotment proceeds exclude initial capital. No paid-up capital, present board membership, dilution or compliance state is inferred. Only three annual returns are supplied. The first year may be shorter than twelve months.
-- Raw evidence shows the parsed JSON rows in their original order. For evidentiary use keep the original file and check the underlying MCA documents.
+The [ai-chats/](ai-chats/) directory contains the original conversation export from the earlier project version, preserved byte-for-byte. It is not represented as the complete conversation for this later implementation; the actual later conversation can be shared separately through ChatGPT by the applicant. No AI transcript has been fabricated or rewritten.

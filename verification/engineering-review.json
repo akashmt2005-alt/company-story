@@ -1,0 +1,24 @@
+{
+  "scope": "Application source and configuration; heuristic review, not a dependency vulnerability scan.",
+  "pattern_matches": {
+    "explicit network client": [],
+    "credential-like literal": [],
+    "remote URL literal": [],
+    "private key header": [],
+    "durable browser storage access": []
+  },
+  "key_or_env_files": [],
+  "original_json_sha256": "ba2e47f2f4185975d3f34483f1397baf8e0a6db06c57d84d1baddd862dadff1c",
+  "runtime_dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.5.0",
+    "lucide-react": "^0.562.0"
+  },
+  "production_asset_sizes_bytes": {
+    "index-DjeuvudF.js": 86812,
+    "chart-vendor-BmELM_6R.js": 462209,
+    "react-vendor-CgAsef98.js": 222260,
+    "index-ByEt264o.css": 39815
+  }
+}
